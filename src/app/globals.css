@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Design tokens from the Alihome Figma file (Brand & UI Assets frame). Light theme only. */
+@theme inline {
+  --color-navy: #0b1f3a;
+  --color-navy-800: #133556;
+  --color-ink: #3b4a60;
+  --color-gray: #6b7a90;
+  --color-subtle: #98a4b5;
+  --color-dot: #cbd5e1;
+  --color-teal: #00a896;
+  --color-teal-700: #00877a;
+  --color-teal-400: #16c6b0;
+  --color-teal-300: #2dd4bf;
+  --color-teal-200: #b9e6df;
+  --color-teal-100: #9bf0e4;
+  --color-teal-50: #e6f6f4;
+  --color-amber: #ffb703;
+  --color-amber-700: #a86f00;
+  --color-amber-50: #fff4d6;
+  --color-info: #2d6cdf;
+  --color-info-50: #eaf1fc;
+  --color-danger: #d13438;
+  --color-danger-50: #fdecec;
+  --color-offwhite: #f7f9fb;
+  --color-canvas: #f4f7fa;
+  --color-surface: #eef2f6;
+  --color-line: #e6ebf1;
+  --color-line-strong: #dce3ea;
+
+  --shadow-card: 0 1px 2px rgba(11, 31, 58, 0.04), 0 8px 24px rgba(11, 31, 58, 0.06);
+  --shadow-cta: 0 8px 18px rgba(0, 168, 150, 0.32);
+  --shadow-sheet: 0 16px 40px rgba(11, 31, 58, 0.12);
+  --shadow-bar: 0 -4px 24px rgba(11, 31, 58, 0.06);
+  --shadow-thumb: 0 1px 2px rgba(11, 31, 58, 0.06), 0 4px 10px rgba(11, 31, 58, 0.06);
+  --shadow-focus: 0 0 0 4px rgba(0, 168, 150, 0.12);
+
+  /* shadcn semantic colors mapped onto the brand palette */
+  --color-background: var(--color-offwhite);
+  --color-foreground: var(--color-navy);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-navy);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-navy);
+  --color-primary: var(--color-teal);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-teal-50);
+  --color-secondary-foreground: var(--color-teal);
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-gray);
+  --color-accent: var(--color-teal-50);
+  --color-accent-foreground: var(--color-navy);
+  --color-destructive: var(--color-danger);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-teal);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 28px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+/* The design's icon set is drawn on a 24px grid with a 1.8px stroke. */
+.lucide {
+  stroke-width: 1.8;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 12px);
+}
+
+/* Soft teal glow used at the top of onboarding-style mobile screens. */
+@utility bg-glow {
+  background-image: radial-gradient(120% 60% at 100% 0%, rgba(0, 168, 150, 0.14), rgba(0, 168, 150, 0) 60%);
+}
+
+/* Navy-to-teal surface used by balance, availability and quotation cards. */
+@utility bg-navy-gradient {
+  background-image: linear-gradient(135deg, #0b1f3a 0%, #133556 100%);
+}
+
+@utility bg-wallet-gradient {
+  background-image: linear-gradient(145deg, #00877a 0%, #0b4a55 45%, #0b1f3a 100%);
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #16c6b0 0%, #00877a 100%);
+}
